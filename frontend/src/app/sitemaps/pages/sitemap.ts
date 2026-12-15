@@ -5,6 +5,7 @@ import { fetchListableMoods } from "@/features/moods/fetch-listable-moods";
 import { fetchPlaces } from "@/features/places/fetch-places";
 import type { PlaceKind } from "@/features/places/place-types";
 import { TOOLS } from "@/features/tools/tools";
+import { pageYears } from "@/features/years/years";
 import { absoluteUrl } from "@/lib/seo/absolute-url";
 
 // The hand-built public pages. No lastModified: there is no real date to give,
@@ -44,6 +45,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const paths = [
     ...PATHS,
+    // The current year is left out until it is over: early on it has too few
+    // films for a page, and a sitemap must not list a 404.
+    ...pageYears().slice(0, -1).map((year) => `/years/${year}`),
     ...collections.map((collection) => `/collections/${collection.slug}`),
     ...moods.map((mood) => `/moods/${mood.tag}`),
     ...placeLists.flat(),

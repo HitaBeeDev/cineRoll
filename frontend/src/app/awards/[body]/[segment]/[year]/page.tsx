@@ -4,7 +4,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { buildItemList } from "@/lib/seo/build-item-list";
-import type { AwardCategoryYearPayload } from "@/features/awards/award-types";
+import type { AwardCategoryPayload, AwardCategoryYearPayload } from "@/features/awards/award-types";
+import { AwardWinnerSpotlight } from "@/features/awards/components/award-winner-spotlight";
+import { CategoryWinnersAround } from "@/features/awards/components/category-winners-around";
+import { fetchFilm } from "@/features/film-detail/film-repository/fetch-film";
+import { parseYear } from "@/features/years/years";
 import { AwardEntryList } from "@/features/awards/components/award-entry-list";
 import { AwardPageShell } from "@/features/awards/components/award-page-shell";
 import { AwardYearNav } from "@/features/awards/components/award-year-nav";
@@ -51,6 +55,13 @@ export default async function AwardCategoryYearPage({ params }: Props) {
   const winners = data.entries.filter((entry) => entry.won);
   const others = [...new Set(data.entries.filter((entry) => !entry.won).map((entry) => entry.film.title))];
   const base = `/awards/${data.body}/${data.slug}`;
+  // One winner gets the spotlight; a tie (rare) keeps the plain list.
+  const [winnerFilm, category] = await Promise.all([
+    winners.length === 1 ? fetchFilm(winners[0]!.film.slug) : Promise.resolve(null),
+    fetchAward<AwardCategoryPayload>(`${data.body}/categories/${data.slug}`),
+  ]);
+  const releaseYear = winnerFilm?.year ?? winners[0]?.film.year ?? null;
+  const releaseYearPage = releaseYear !== null && parseYear(String(releaseYear)) !== null ? releaseYear : null;
 
   return (
     <AwardPageShell
@@ -65,6 +76,7 @@ export default async function AwardCategoryYearPage({ params }: Props) {
       related={[
         { href: base, label: `Every ${data.name} winner and nominee` },
         { href: `/awards/${data.body}/${data.year}`, label: `All ${data.year} ${data.shortName} categories` },
+        ...(releaseYearPage ? [{ href: `/years/${releaseYearPage}`, label: `Best movies of ${releaseYearPage}` }] : []),
       ]}
       intro={
         <p>
@@ -84,7 +96,15 @@ export default async function AwardCategoryYearPage({ params }: Props) {
       <JsonLd
         data={buildItemList(`${data.year} ${data.shortName} ${data.name} nominees`, `${base}/${data.year}`, uniqueFilms(data.entries))}
       />
+      {winnerFilm && (
+        <AwardWinnerSpotlight
+          film={winnerFilm}
+          nominee={winners[0]!.nominee}
+          prize={`${data.name} at the ${data.year} ${data.shortName}`}
+        />
+      )}
       <AwardEntryList entries={data.entries} category={data.name} />
+      {category && <CategoryWinnersAround category={category} year={data.year} />}
       <AwardYearNav basePath={base} label={data.name} prev={data.prev} next={data.next} />
     </AwardPageShell>
   );

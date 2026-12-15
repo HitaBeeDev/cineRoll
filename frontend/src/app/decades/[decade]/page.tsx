@@ -9,6 +9,7 @@ import { fetchCollectionFilms } from "@/features/collections/fetch-collection-fi
 import { MIN_COLLECTION_FILMS } from "@/features/collections/fetch-collection-sizes";
 import { DECADES } from "@/features/decades/decades";
 import { parseDecade } from "@/features/decades/parse-decade";
+import { pageYears } from "@/features/years/years";
 import { buildItemList } from "@/lib/seo/build-item-list";
 
 type Props = { params: Promise<{ decade: string }> };
@@ -80,6 +81,25 @@ export default async function DecadePage({ params }: Props) {
     >
       <JsonLd data={buildItemList(`The best award-winning films of the ${label}`, `/decades/${label}`, films)} />
       <FilmGridSection title={`Most awarded films of the ${label}`} films={films} />
+      <nav aria-labelledby="decade-years" className="space-y-3">
+        <h2
+          id="decade-years"
+          className="font-[family-name:var(--font-geist-mono)] text-[11px] font-semibold uppercase tracking-[0.22em] text-accent"
+        >
+          Best movies by year
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {pageYears()
+            .filter((year) => year >= start && year <= start + 9)
+            .map((year) => (
+              <li key={year}>
+                <Link href={`/years/${year}`} className={NAV_LINK}>
+                  {year}
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </nav>
       <nav aria-label="Other decades" className="flex flex-wrap justify-between gap-3">
         {prev ? (
           <Link href={`/decades/${prev}s`} className={NAV_LINK}>
