@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
+import { Dices } from "lucide-react";
+import type { AwardRollLink } from "../award-roll-link";
 import { AppHeader } from "@/components/app-header";
 import { LastUpdated } from "@/components/last-updated";
 import { fetchCatalogUpdated } from "@/lib/api/fetch-catalog-updated";
@@ -14,6 +17,7 @@ export async function AwardPageShell({
   title,
   intro,
   related,
+  roll,
   children,
 }: {
   crumbs: Crumb[];
@@ -21,6 +25,8 @@ export async function AwardPageShell({
   intro: ReactNode;
   /** Links that fit this page, shown before the standard hubs. */
   related?: RelatedLink[];
+  /** A "Roll a random …" link drawing one film from what this page lists. */
+  roll?: AwardRollLink | undefined;
   children: ReactNode;
 }) {
   // Hub pages are built from the whole catalogue, so they date from its last change.
@@ -36,6 +42,17 @@ export async function AwardPageShell({
             {title}
           </h1>
           <div className="mt-5 max-w-3xl space-y-4 text-base leading-7 text-[#b4b4c4]">{intro}</div>
+          {roll && (
+            <Link
+              href={roll.href}
+              // An action, not a page: keeps crawlers from rolling.
+              rel="nofollow"
+              className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-ink-900 transition hover:brightness-110 active:scale-[0.97]"
+            >
+              <Dices className="h-4 w-4" aria-hidden />
+              {roll.label}
+            </Link>
+          )}
           <LastUpdated iso={updatedAt} className="mt-6" />
         </div>
       </section>

@@ -6,6 +6,7 @@ import { DialogDescription } from "@/components/ui/dialog/dialog-description";
 import { DialogHeader } from "@/components/ui/dialog/dialog-header";
 import { DialogTitle } from "@/components/ui/dialog/dialog-title";
 import { SignInOptions } from "@/components/auth/sign-in-options";
+import type { Mode } from "@/components/auth/sign-in-options/types";
 
 type AuthDialogProps = {
   open: boolean;
@@ -14,6 +15,8 @@ type AuthDialogProps = {
   callbackUrl: string;
   title?: string | undefined;
   description?: string | undefined;
+  initialMode?: Mode | undefined;
+  source?: string | undefined;
 };
 
 /**
@@ -27,6 +30,8 @@ export function AuthDialog({
   callbackUrl,
   title = "Sign in to continue",
   description = "Your action is saved — finish signing in and we'll pick up right where you left off.",
+  initialMode,
+  source = "auth_dialog",
 }: AuthDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -39,7 +44,7 @@ export function AuthDialog({
             {description}
           </DialogDescription>
         </DialogHeader>
-        <SignInOptions callbackUrl={callbackUrl} />
+        <SignInOptions callbackUrl={callbackUrl} initialMode={initialMode} source={source} />
       </DialogContent>
     </Dialog>
   );

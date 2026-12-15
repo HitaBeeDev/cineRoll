@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { RollFilm } from "@/lib/api/roll-types";
 import { posterAlt } from "@/lib/format/poster-alt";
+import { ShareButton } from "@/components/share-button";
+import { rollShareCaption } from "@/lib/growth/roll-share-caption";
+import { absoluteUrl } from "@/lib/seo/absolute-url";
 
 /** The film a tool roll landed on: poster, the basics, and the way in. */
 export function ToolRollCard({ film }: { film: RollFilm }) {
@@ -30,12 +33,22 @@ export function ToolRollCard({ film }: { film: RollFilm }) {
         {film.plot && (
           <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-fg-dim">{film.plot}</p>
         )}
-        <Link
-          href={`/film/${film.slug}`}
-          className="mt-auto inline-flex w-fit items-center gap-1 pt-3 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
-        >
-          See its awards and details →
-        </Link>
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
+          <Link
+            href={`/film/${film.slug}`}
+            className="inline-flex w-fit items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          >
+            See its awards and details →
+          </Link>
+          <ShareButton
+            url={absoluteUrl(`/film/${film.slug}`)}
+            title={film.title}
+            caption={rollShareCaption(film)}
+            label="Share"
+            ariaLabel={`Share ${film.title}`}
+            className="inline-flex items-center gap-1.5 text-sm text-fg-muted transition-colors hover:text-fg-hi"
+          />
+        </div>
       </div>
     </article>
   );

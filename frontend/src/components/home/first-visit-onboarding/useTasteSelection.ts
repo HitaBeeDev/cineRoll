@@ -8,6 +8,7 @@ import {
   saveTasteSeed,
   type TasteSeed,
 } from "@/lib/home-storage";
+import { TASTE_SEED_SAVED_EVENT } from "@/lib/home-storage/taste-seed-saved-event";
 
 /**
  * Tracks which taste cards the visitor marks as "seen" and commits that first
@@ -40,6 +41,7 @@ export function useTasteSelection({
     const seed = createTasteSeed(tasteCards, selectedFilmIds);
     savePendingWatchedFilms(selectedFilmIds);
     saveTasteSeed(seed);
+    window.dispatchEvent(new Event(TASTE_SEED_SAVED_EVENT));
     onContinue(seed);
   }
 

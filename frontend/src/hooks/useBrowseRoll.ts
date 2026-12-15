@@ -1,13 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import type { FilterState } from "@cineroll/types";
 import { fetchFilmBySlug } from "@/lib/api/films-client/fetch-film-by-slug";
 import type { RandomResult } from "@/lib/api";
 import { useRollSession } from "@/features/roll/use-roll-session";
-import { ROLL_SEARCH_PARAM } from "@/lib/browse/filter-params/roll-search-param";
+import {
+  AUTOROLL_SEARCH_PARAM,
+  ROLL_SEARCH_PARAM,
+} from "@/lib/browse/filter-params/roll-search-param";
 
 /** `empty` is the filters returning nothing — the user's problem to fix, and a
  *  different message from the network being down. */
@@ -47,6 +50,9 @@ export function useBrowseRoll(filters: FilterState) {
   const writeRollSlug = useCallback(
     (slug: string | null) => {
       const next = new URLSearchParams(searchParams);
+      // A one-shot request, spent by the first write: left in, closing the
+      // dialog and refreshing would draw again.
+      next.delete(AUTOROLL_SEARCH_PARAM);
       if (slug) next.set(ROLL_SEARCH_PARAM, slug);
       else next.delete(ROLL_SEARCH_PARAM);
       const query = next.toString();
@@ -102,6 +108,17 @@ export function useBrowseRoll(filters: FilterState) {
       cancelled = true;
     };
   }, [restoring, rollSlug, setFilm]);
+
+  // `?autoroll=1` arrives from "Roll one" links on other pages (award pages):
+  // the visitor asked for a film, so draw one on arrival. Once only, and the
+  // param is replaced by the roll's own `?roll=` so a refresh does not re-draw.
+  const autoRolled = useRef(false);
+  const wantsAutoRoll = searchParams.get(AUTOROLL_SEARCH_PARAM) === "1" && !rollSlug;
+  useEffect(() => {
+    if (!wantsAutoRoll || autoRolled.current) return;
+    autoRolled.current = true;
+    void session.roll();
+  }, [wantsAutoRoll, session]);
 
   const close = useCallback(() => {
     setOpenedByRoll(false);

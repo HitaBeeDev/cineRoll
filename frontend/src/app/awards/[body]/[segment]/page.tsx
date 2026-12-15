@@ -1,3 +1,4 @@
+import { awardRollLink } from "@/features/awards/award-roll-link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
@@ -51,6 +52,7 @@ export default async function AwardSegmentPage({ params }: Props) {
         { label: crumbLabel, href: `/awards/${body}/${segment}` },
       ]}
       title={copy.h1}
+      roll={segmentRollLink(resolved, body, awardBody.shortName)}
       related={segmentRelated(resolved, body, awardBody.shortName)}
       intro={awardSegmentIntro(resolved).map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
     >
@@ -82,4 +84,14 @@ function segmentRelated(resolved: AwardSegment, body: string, shortName: string)
     return collection ? [collection, hub] : [hub];
   }
   return [hub, { href: "/tools/random-movie-by-genre", label: "Random movie by genre" }];
+}
+
+function segmentRollLink(resolved: AwardSegment, body: string, shortName: string) {
+  if (resolved.kind === "year") {
+    return awardRollLink(body, `Roll a random ${resolved.data.year} ${shortName} film`, { year: resolved.data.year });
+  }
+  if (resolved.kind === "category") {
+    return awardRollLink(body, `Roll a random ${resolved.data.name} nominee`, { category: resolved.data.name });
+  }
+  return awardRollLink(body, `Roll a random ${resolved.data.name} film`, { genre: resolved.data.name });
 }

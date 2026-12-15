@@ -6,6 +6,7 @@ import { requestRandom } from "@/lib/api/fetch-random/request-random";
 import { cn } from "@/lib/utils/cn";
 import type { ToolChoice, ToolParams } from "../tool-types";
 import { ToolRollCard } from "./tool-roll-card";
+import { announceRoll } from "@/lib/growth/guest-roll-nudge";
 
 // Films already shown on this page, kept out of the next draws so a reroll
 // never hands back the same title straight away.
@@ -40,6 +41,7 @@ export function ToolRoller({
       recent.current = [result.film.id, ...recent.current].slice(0, RECENT_LIMIT);
       setFilm(result.film);
       setStatus("done");
+      announceRoll();
     } catch (error) {
       // The API answers an empty pool with a 404; anything else is a failure.
       const status = (error as { status?: number }).status;

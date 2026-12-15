@@ -1,3 +1,4 @@
+import { rollShareCaption } from "@/lib/growth/roll-share-caption";
 import { Share2 } from "lucide-react";
 import { SharePopover } from "@/components/share-popover";
 import { SaveToListButton } from "@/components/save-to-list-dialog";
@@ -73,7 +74,7 @@ export function SecondaryActions({
         slug={film.slug}
         title={film.title}
         url={`${typeof window !== "undefined" ? window.location.origin : ""}/film/${film.slug}?from=roll`}
-        caption={film.plot ?? undefined}
+        caption={rollShareCaption(film)}
         triggerAriaLabel="Share this film"
         // Square in the rail — a glyph in a button as wide as its neighbour
         // reads as a label that failed to load.

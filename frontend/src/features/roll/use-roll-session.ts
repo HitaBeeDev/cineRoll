@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import type { RollFilm } from "@/lib/api";
 import { trackEvent } from "@/lib/analytics";
 import { markPendingRoll } from "@/lib/home-storage";
+import { announceRoll } from "@/lib/growth/guest-roll-nudge";
 import { recordRollResult } from "./record-roll-result";
 import { requestNextRoll } from "./request-next-roll";
 import type { UseRollSessionInput } from "./roll-session-types";
@@ -52,6 +53,8 @@ export function useRollSession(input: UseRollSessionInput) {
       recordRollResult({ result, filters, source, drawIndex: spent.drawIndex });
       setFilm(result.film);
       onResult?.(result);
+      // The site-wide sign-up nudge counts guests' rolls; it ignores signed-in ones.
+      announceRoll();
     } catch (error) {
       onError?.(error);
     } finally {

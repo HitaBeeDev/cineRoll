@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/password/hash-password";
 import { passwordIssue } from "@/lib/password/password-issue";
+import { trackAccountCreated } from "@/lib/growth/track-account-created";
 
 // bcrypt + Prisma (pg) need the Node runtime, not edge.
 export const runtime = "nodejs";
@@ -42,6 +43,7 @@ export async function POST(req: Request) {
       passwordHash,
     },
   });
+  await trackAccountCreated("email");
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

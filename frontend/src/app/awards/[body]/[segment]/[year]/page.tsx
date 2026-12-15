@@ -1,3 +1,4 @@
+import { awardRollLink } from "@/features/awards/award-roll-link";
 import { fitDescription } from "@/lib/seo/fit-description";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -60,6 +61,7 @@ export default async function AwardCategoryYearPage({ params }: Props) {
         { label: String(data.year), href: `${base}/${data.year}` },
       ]}
       title={`${data.year} ${data.shortName} — ${data.name}`}
+      roll={awardRollLink(data.body, `Roll one of these ${data.year} nominees`, { category: data.name, year: data.year })}
       related={[
         { href: base, label: `Every ${data.name} winner and nominee` },
         { href: `/awards/${data.body}/${data.year}`, label: `All ${data.year} ${data.shortName} categories` },

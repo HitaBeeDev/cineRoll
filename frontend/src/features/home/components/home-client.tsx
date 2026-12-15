@@ -13,7 +13,6 @@ import { useHomeOnboarding } from "../use-home-onboarding";
 import { usePersonalizedRoll } from "../use-personalized-roll";
 import { useRollEngine } from "../use-roll-engine";
 import { useSpaceRollShortcut } from "../use-space-roll-shortcut";
-import { useTasteSeedSync } from "../use-taste-seed-sync";
 import { HomeExperience } from "./home-experience";
 
 export function HomeClient({ initialOnboarded, initialTotalCount, hero }: HomeClientProps) {
@@ -24,7 +23,6 @@ export function HomeClient({ initialOnboarded, initialTotalCount, hero }: HomeCl
   const filteredPool = useFilteredFilmCount(homeFilters.filters, homeFilters.hasActiveFilters);
   const personalization = usePersonalizedRoll();
   const onboarding = useHomeOnboarding(initialOnboarded, homeFilters.setFilter);
-  useTasteSeedSync(userId);
 
   const rollEngine = useRollEngine({
     filters: homeFilters.filters,
