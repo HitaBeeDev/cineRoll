@@ -42,6 +42,7 @@ export default async function MoodsPage() {
           <li key={mood.tag}>
             <Link
               href={`/moods/${mood.tag}`}
+              prefetch={false}
               className="block h-full rounded-lg border border-edge bg-ink-900 p-5 transition-colors hover:border-edge-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             >
               <h2 className="font-[family-name:var(--font-display)] text-xl font-bold">{mood.name}</h2>

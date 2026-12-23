@@ -10,6 +10,7 @@ export function ServiceList({ region, services }: { region: string; services: St
         <li key={service.slug}>
           <Link
             href={`/streaming/${region.toLowerCase()}/${service.slug}`}
+            prefetch={false}
             className="flex items-center gap-3 rounded-md border border-white/10 bg-white/[0.03] p-3 transition-colors hover:border-accent/40"
           >
             {service.logoPath ? (

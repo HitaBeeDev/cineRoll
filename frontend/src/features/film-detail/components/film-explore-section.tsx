@@ -71,7 +71,7 @@ export function FilmExploreSection({
             <ul className="mt-3 flex flex-wrap gap-2">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={CHIP}>
+                  <Link href={link.href} prefetch={false} className={CHIP}>
                     {link.label}
                   </Link>
                 </li>

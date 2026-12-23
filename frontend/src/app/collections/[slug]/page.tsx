@@ -67,7 +67,7 @@ export default async function CollectionPage({ params }: Props) {
             {collection.related && (
               <>
                 {" "}
-                <Link href={collection.related.href} className="text-fg-hi underline underline-offset-4 hover:text-accent">
+                <Link href={collection.related.href} prefetch={false} className="text-fg-hi underline underline-offset-4 hover:text-accent">
                   See {collection.related.label}
                 </Link>
                 .

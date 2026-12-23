@@ -48,7 +48,7 @@ export function AwardWinnerSpotlight({
           The winner
         </p>
         <h2 id="winner-spotlight" className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold leading-tight text-fg-hi sm:text-3xl">
-          <Link href={`/film/${film.slug}`} className="hover:text-accent">
+          <Link href={`/film/${film.slug}`} prefetch={false} className="hover:text-accent">
             {person ? `${person}, ${film.title}` : film.title}
           </Link>
         </h2>
@@ -62,6 +62,7 @@ export function AwardWinnerSpotlight({
         {film.plot && <p className="mt-3 line-clamp-4 text-sm leading-6 text-fg-dim">{film.plot}</p>}
         <Link
           href={`/film/${film.slug}`}
+          prefetch={false}
           className="mt-4 inline-block text-sm font-medium text-accent underline-offset-4 hover:underline"
         >
           Full award history, cast and where to watch →

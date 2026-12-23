@@ -14,6 +14,7 @@ export function StandbyMarqueeRow({ ariaHidden = false }: { ariaHidden?: boolean
         <span key={slug} className="flex shrink-0 items-center gap-6 whitespace-nowrap">
           <Link
             href={`/film/${slug}`}
+            prefetch={false}
             tabIndex={ariaHidden ? -1 : undefined}
             className="rounded-sm transition-colors hover:text-fg-hi focus-visible:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
           >

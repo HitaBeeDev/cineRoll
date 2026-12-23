@@ -69,6 +69,7 @@ export function MatchMerge({ match }: { match: MatchExample }) {
       >
         <Link
           href={`/film/${match.slug}`}
+          prefetch={false}
           className="group flex items-center gap-4 rounded-xl border border-accent/50 bg-accent/[0.07] p-3 transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
         >
           {match.posterUrl && (

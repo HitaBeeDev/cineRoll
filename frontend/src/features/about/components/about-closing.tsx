@@ -71,6 +71,7 @@ export function AboutClosing() {
           {picked && (
             <Link
               href={`/film/${picked.slug}`}
+              prefetch={false}
               className="rounded-full border border-white/20 px-5 py-2.5 text-sm text-fg-hi transition-colors hover:border-accent/60 hover:text-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
             >
               Open {picked.title} →

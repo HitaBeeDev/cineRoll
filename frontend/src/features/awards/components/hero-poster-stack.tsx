@@ -32,6 +32,7 @@ export function HeroPosterStack({ posters }: { posters: HubImage[] }) {
             <Reveal delay={0.15 + index * 0.08}>
               <Link
                 href={`/film/${poster.slug}`}
+                prefetch={false}
                 aria-label={`${poster.title} — ${poster.prize}, ${poster.year}`}
                 className="group block overflow-hidden rounded-md shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >

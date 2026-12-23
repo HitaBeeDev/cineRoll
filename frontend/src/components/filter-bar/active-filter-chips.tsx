@@ -42,6 +42,7 @@ export function ActiveFilterChips({
                   {chip.href && (
                     <Link
                       href={chip.href}
+                      prefetch={false}
                       className="flex h-full items-center pl-2.5 pr-1 transition-colors hover:text-accent"
                       title="View profile"
                     >

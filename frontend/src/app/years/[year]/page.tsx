@@ -84,7 +84,7 @@ export default async function YearPage({ params }: Props) {
               {ceremonies.map((ceremony, index) => (
                 <span key={ceremony.href}>
                   {index > 0 && (index === ceremonies.length - 1 ? " and " : ", ")}
-                  <Link href={ceremony.href} className={INLINE_LINK}>
+                  <Link href={ceremony.href} prefetch={false} className={INLINE_LINK}>
                     {ceremony.label}
                   </Link>
                 </span>
@@ -100,14 +100,14 @@ export default async function YearPage({ params }: Props) {
       <FilmGridSection title={`Most awarded films of ${year}`} films={films} />
       <nav aria-label="Other years" className="flex flex-wrap justify-between gap-3">
         {prev ? (
-          <Link href={`/years/${prev}`} className={NAV_LINK}>
+          <Link href={`/years/${prev}`} prefetch={false} className={NAV_LINK}>
             ← Best movies of {prev}
           </Link>
         ) : (
           <span />
         )}
         {next && (
-          <Link href={`/years/${next}`} className={NAV_LINK}>
+          <Link href={`/years/${next}`} prefetch={false} className={NAV_LINK}>
             Best movies of {next} →
           </Link>
         )}

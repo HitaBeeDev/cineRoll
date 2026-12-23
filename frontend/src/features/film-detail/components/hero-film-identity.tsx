@@ -81,6 +81,7 @@ export function HeroFilmIdentity({
           {formatContentType(film) && contentTypeFilterValue(film) && (
             <Link
               href={`/browse?contentType=${encodeURIComponent(contentTypeFilterValue(film))}`}
+              prefetch={false}
               className="inline-flex items-center rounded-[3px] border border-white/30 bg-white/[0.08] px-2.5 py-1.5 font-[family-name:var(--font-geist-mono)] text-[11px] uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm transition-colors hover:border-accent/45 hover:bg-accent/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {formatContentType(film)}

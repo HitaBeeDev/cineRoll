@@ -98,7 +98,7 @@ export default async function StreamingServicePage({ params }: Props) {
           <p>
             Availability is checked weekly; data by JustWatch, via TMDB. To combine {service.name} with
             other filters — genre, decade, rating —{" "}
-            <Link href={browse({})} className="text-fg-hi underline underline-offset-4 hover:text-accent">
+            <Link href={browse({})} prefetch={false} className="text-fg-hi underline underline-offset-4 hover:text-accent">
               browse it
             </Link>
             .

@@ -39,6 +39,7 @@ export default function DecadesPage() {
           <li key={start}>
             <Link
               href={`/decades/${start}s`}
+              prefetch={false}
               className="block rounded-lg border border-edge bg-ink-900 px-5 py-6 text-center font-[family-name:var(--font-display)] text-2xl font-bold transition-colors hover:border-edge-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             >
               The {start}s

@@ -126,6 +126,7 @@ export function WhereToStreamSection({
           {(STREAMING_REGIONS as readonly string[]).includes(region) && (
             <Link
               href={`/streaming/${region.toLowerCase()}`}
+              prefetch={false}
               className="text-[#9898b8] underline decoration-white/20 underline-offset-4 transition-colors hover:text-accent"
             >
               More award films streaming in {regionName(region)}

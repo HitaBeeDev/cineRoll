@@ -22,6 +22,7 @@ export function BodyCoverageTable({ bodies }: { bodies: BodyDecades[] }) {
               <th scope="row" className="px-4 py-3 font-normal">
                 <Link
                   href={`/awards/${body.slug}`}
+                  prefetch={false}
                   className="text-fg-hi underline decoration-white/25 underline-offset-4 transition-colors hover:text-accent"
                 >
                   {body.name}

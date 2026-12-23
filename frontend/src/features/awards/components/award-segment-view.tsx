@@ -17,7 +17,7 @@ export function AwardSegmentView({ segment }: { segment: AwardSegment }) {
         {data.categories.map((category) => (
           <section key={category.slug} aria-labelledby={`cat-${category.slug}`}>
             <AwardSectionTitle id={`cat-${category.slug}`}>
-              <Link href={`${base}/${category.slug}`} className="hover:text-fg-hi">
+              <Link href={`${base}/${category.slug}`} prefetch={false} className="hover:text-fg-hi">
                 {category.name}
               </Link>
             </AwardSectionTitle>
@@ -39,7 +39,7 @@ export function AwardSegmentView({ segment }: { segment: AwardSegment }) {
           <section key={year} aria-labelledby={`year-${year}`}>
             <AwardSectionTitle id={`year-${year}`}>
               {hasPage ? (
-                <Link href={`${base}/${data.slug}/${year}`} className="hover:text-fg-hi">
+                <Link href={`${base}/${data.slug}/${year}`} prefetch={false} className="hover:text-fg-hi">
                   {year}
                 </Link>
               ) : (
@@ -71,7 +71,7 @@ export function AwardSegmentView({ segment }: { segment: AwardSegment }) {
             <div className="h-[60px] w-[40px] shrink-0 rounded bg-ink-750" aria-hidden />
           )}
           <div className="min-w-0 flex-1">
-            <Link href={`/film/${film.slug}`} className="font-medium hover:text-accent hover:underline">
+            <Link href={`/film/${film.slug}`} prefetch={false} className="font-medium hover:text-accent hover:underline">
               {film.title}
             </Link>
             {film.year && <span className="ml-2 text-sm text-fg-muted">({film.year})</span>}

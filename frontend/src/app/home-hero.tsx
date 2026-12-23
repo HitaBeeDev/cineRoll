@@ -59,6 +59,7 @@ export function HomeHero() {
             {index > 0 && <span aria-hidden className="mx-1 text-white/20"> · </span>}
             <Link
               href={collection.href}
+              prefetch={false}
               className="whitespace-nowrap rounded-sm underline decoration-white/15 underline-offset-4 transition-colors hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             >
               {collection.label}

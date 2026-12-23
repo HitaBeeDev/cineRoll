@@ -29,7 +29,7 @@ export async function PlacePage({ kind, place }: { kind: PlaceKind; place: Place
             {total > films.length
               ? `Here are the ${films.length} with the most wins. `
               : "Ranked by total wins. "}
-            <Link href={`/${kind}`} className="text-fg-hi underline underline-offset-4 hover:text-accent">
+            <Link href={`/${kind}`} prefetch={false} className="text-fg-hi underline underline-offset-4 hover:text-accent">
               See all {copy.crumb.toLowerCase()}
             </Link>
             .

@@ -29,6 +29,7 @@ export function YearCellCard({ cell, year }: { cell: YearCell; year: number }) {
             <li key={film.slug} className="flex gap-3">
               <Link
                 href={`/film/${film.slug}`}
+                prefetch={false}
                 tabIndex={-1}
                 aria-hidden
                 className="w-14 shrink-0 overflow-hidden rounded ring-1 ring-white/10"
@@ -48,6 +49,7 @@ export function YearCellCard({ cell, year }: { cell: YearCell; year: number }) {
               <div className="min-w-0">
                 <Link
                   href={`/film/${film.slug}`}
+                  prefetch={false}
                   className="font-medium leading-snug text-fg-hi transition-colors hover:text-accent-soft"
                 >
                   {film.title}
@@ -71,7 +73,7 @@ export function YearCellCard({ cell, year }: { cell: YearCell; year: number }) {
       )}
 
       {cell.ceremonyHref && (
-        <Link href={cell.ceremonyHref} className={`mt-4 ${FULL_CEREMONY_CLASS}`}>
+        <Link href={cell.ceremonyHref} prefetch={false} className={`mt-4 ${FULL_CEREMONY_CLASS}`}>
           Full {year} ceremony →
         </Link>
       )}

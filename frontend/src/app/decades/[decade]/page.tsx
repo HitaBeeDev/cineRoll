@@ -93,7 +93,7 @@ export default async function DecadePage({ params }: Props) {
             .filter((year) => year >= start && year <= start + 9)
             .map((year) => (
               <li key={year}>
-                <Link href={`/years/${year}`} className={NAV_LINK}>
+                <Link href={`/years/${year}`} prefetch={false} className={NAV_LINK}>
                   {year}
                 </Link>
               </li>
@@ -102,14 +102,14 @@ export default async function DecadePage({ params }: Props) {
       </nav>
       <nav aria-label="Other decades" className="flex flex-wrap justify-between gap-3">
         {prev ? (
-          <Link href={`/decades/${prev}s`} className={NAV_LINK}>
+          <Link href={`/decades/${prev}s`} prefetch={false} className={NAV_LINK}>
             ← The {prev}s
           </Link>
         ) : (
           <span />
         )}
         {next && (
-          <Link href={`/decades/${next}s`} className={NAV_LINK}>
+          <Link href={`/decades/${next}s`} prefetch={false} className={NAV_LINK}>
             The {next}s →
           </Link>
         )}

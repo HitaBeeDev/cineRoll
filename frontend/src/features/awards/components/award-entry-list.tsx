@@ -26,6 +26,7 @@ export function AwardEntryList({ entries, category }: { entries: AwardEntry[]; c
           <div className="min-w-0 flex-1">
             <Link
               href={`/film/${entry.film.slug}`}
+              prefetch={false}
               className="font-medium text-fg-hi underline-offset-4 hover:text-accent hover:underline"
             >
               {entry.film.title}

@@ -23,7 +23,7 @@ export function WhyCineRollSection({ spotlight, lede }: { spotlight: Spotlight |
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-[20rem_1fr] lg:gap-16 lg:px-10 lg:py-24">
         {spotlight && (
           <Reveal className="self-center">
-            <Link href={`/film/${spotlight.slug}`} className="group block focus-visible:outline-none">
+            <Link href={`/film/${spotlight.slug}`} prefetch={false} className="group block focus-visible:outline-none">
               <span className="relative block aspect-[2/3] w-56 overflow-hidden rounded-xl shadow-[0_40px_90px_rgba(0,0,0,0.7)] ring-1 ring-white/10 group-focus-visible:ring-2 group-focus-visible:ring-accent sm:w-64 lg:w-full">
                 {spotlight.posterUrl && (
                   <Image

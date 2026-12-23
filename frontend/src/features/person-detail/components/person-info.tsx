@@ -31,6 +31,7 @@ export function PersonInfo({ person }: PersonInfoProps) {
       <div className="mt-8">
         <Link
           href={`/browse?person=${encodeURIComponent(person.name)}`}
+          prefetch={false}
           className="inline-flex max-w-full items-center gap-2 border border-accent/30 bg-accent/8 px-5 py-2.5 font-[family-name:var(--font-geist-mono)] text-[11px] uppercase tracking-[0.3em] text-accent/80 transition-all hover:border-accent/60 hover:bg-accent/14 hover:text-accent"
         >
           Browse films with {person.name}

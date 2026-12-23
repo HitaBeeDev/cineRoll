@@ -19,14 +19,14 @@ export function AwardYearNav({
   return (
     <nav aria-label={`Other ${label} years`} className="flex flex-wrap justify-between gap-3">
       {prev ? (
-        <Link href={`${basePath}/${prev}`} className={LINK}>
+        <Link href={`${basePath}/${prev}`} prefetch={false} className={LINK}>
           ← {prev} {label}
         </Link>
       ) : (
         <span />
       )}
       {next && (
-        <Link href={`${basePath}/${next}`} className={LINK}>
+        <Link href={`${basePath}/${next}`} prefetch={false} className={LINK}>
           {next} {label} →
         </Link>
       )}

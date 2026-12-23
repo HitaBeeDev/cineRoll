@@ -30,7 +30,7 @@ export function CategoryWinnersAround({ category, year }: { category: AwardCateg
           <li key={row.year} className="flex gap-4 py-2.5 text-sm">
             <span className="w-12 shrink-0 font-[family-name:var(--font-geist-mono)] text-fg-muted">
               {row.hasPage ? (
-                <Link href={`${base}/${row.year}`} className="hover:text-fg-hi hover:underline">
+                <Link href={`${base}/${row.year}`} prefetch={false} className="hover:text-fg-hi hover:underline">
                   {row.year}
                 </Link>
               ) : (
@@ -42,7 +42,7 @@ export function CategoryWinnersAround({ category, year }: { category: AwardCateg
                 <span key={`${winner.film.slug}-${index}`}>
                   {index > 0 && " · "}
                   {winner.nominee && winner.nominee !== winner.film.title && `${winner.nominee}, `}
-                  <Link href={`/film/${winner.film.slug}`} className="text-fg-hi hover:text-accent hover:underline">
+                  <Link href={`/film/${winner.film.slug}`} prefetch={false} className="text-fg-hi hover:text-accent hover:underline">
                     {winner.film.title}
                   </Link>
                 </span>
@@ -51,7 +51,7 @@ export function CategoryWinnersAround({ category, year }: { category: AwardCateg
           </li>
         ))}
       </ul>
-      <Link href={base} className="inline-block text-sm text-accent underline-offset-4 hover:underline">
+      <Link href={base} prefetch={false} className="inline-block text-sm text-accent underline-offset-4 hover:underline">
         Every {category.name} winner →
       </Link>
     </section>

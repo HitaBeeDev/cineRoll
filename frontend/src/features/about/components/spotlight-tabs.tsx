@@ -120,6 +120,7 @@ export function SpotlightTabs({ spotlight }: { spotlight: Spotlight }) {
             )}
             <Link
               href={`/film/${spotlight.slug}`}
+              prefetch={false}
               className="mt-auto self-start pt-3 text-sm text-fg-muted underline decoration-white/20 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/60"
             >
               View all records →

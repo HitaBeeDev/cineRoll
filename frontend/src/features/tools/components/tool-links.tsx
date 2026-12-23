@@ -15,6 +15,7 @@ export function ToolLinks({ currentSlug }: { currentSlug?: string }) {
           <li key={tool.slug}>
             <Link
               href={`/tools/${tool.slug}`}
+              prefetch={false}
               className="block rounded-md border border-edge px-4 py-3 text-sm text-fg-dim transition-colors hover:border-edge-hover hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             >
               {tool.name}

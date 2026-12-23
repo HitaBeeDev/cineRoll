@@ -116,7 +116,7 @@ export default async function CollectionsPage() {
                 <ul className="mt-4 grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {inGroup.map((collection, index) => (
                     <li key={collection.slug} data-collection-card>
-                      <Link href={`/collections/${collection.slug}`} className={styles.card}>
+                      <Link href={`/collections/${collection.slug}`} prefetch={false} className={styles.card}>
                         <div className={styles.cardVisual} aria-hidden="true">
                           <div className={styles.drift} data-image-drift data-depth={index % 2 === 0 ? "12" : "-9"}>
                             <div className={styles.posterRail}>

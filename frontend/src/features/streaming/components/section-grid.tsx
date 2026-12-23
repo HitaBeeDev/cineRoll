@@ -27,7 +27,7 @@ export function SectionGrid({
           {more && moreHref && (
             <>
               {" "}
-              <Link href={moreHref} className={LINK}>
+              <Link href={moreHref} prefetch={false} className={LINK}>
                 See every one
               </Link>
               .
@@ -36,7 +36,7 @@ export function SectionGrid({
           {section.related && (
             <>
               {" "}
-              <Link href={section.related.href} className={LINK}>
+              <Link href={section.related.href} prefetch={false} className={LINK}>
                 {section.related.label}, on any service
               </Link>
               .

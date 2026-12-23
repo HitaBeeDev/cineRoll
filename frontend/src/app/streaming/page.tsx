@@ -47,6 +47,7 @@ export default function StreamingIndexPage() {
             <li key={region.code}>
               <Link
                 href={`/streaming/${region.code.toLowerCase()}`}
+                prefetch={false}
                 className="block rounded-md border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-fg-hi transition-colors hover:border-accent/40"
               >
                 {region.name}

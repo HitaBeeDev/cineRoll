@@ -7,6 +7,7 @@ export function HeroGenreTag({ genre }: HeroGenreTagProps) {
   return (
     <Link
       href={`/browse?genre=${encodeURIComponent(genre)}`}
+      prefetch={false}
       className="group inline-flex items-center gap-1.5 rounded-[3px] border border-white/12 bg-white/[0.04] px-2.5 py-1.5 font-[family-name:var(--font-geist-mono)] text-[11px] uppercase tracking-[0.18em] text-white/55 backdrop-blur-sm transition-colors hover:border-accent/45 hover:bg-accent/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <Tag

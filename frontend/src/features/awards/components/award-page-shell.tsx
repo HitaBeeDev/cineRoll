@@ -45,6 +45,7 @@ export async function AwardPageShell({
           {roll && (
             <Link
               href={roll.href}
+              prefetch={false}
               // An action, not a page: keeps crawlers from rolling.
               rel="nofollow"
               className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-ink-900 transition hover:brightness-110 active:scale-[0.97]"

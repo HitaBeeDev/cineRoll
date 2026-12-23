@@ -216,7 +216,7 @@ function TonightResult({ film, region, onAnother }: { film: RollFilm; region: st
   return (
     <article className="flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row">
       {film.posterUrl && (
-        <Link href={href} className="w-32 shrink-0">
+        <Link href={href} prefetch={false} className="w-32 shrink-0">
           <Image
             src={film.posterUrl}
             alt={`${film.title} (${film.year}) poster`}
@@ -229,7 +229,7 @@ function TonightResult({ film, region, onAnother }: { film: RollFilm; region: st
       )}
       <div className="min-w-0 space-y-2">
         <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold text-fg-hi">
-          <Link href={href} className="hover:text-accent">
+          <Link href={href} prefetch={false} className="hover:text-accent">
             {film.title}
           </Link>
         </h3>
@@ -240,7 +240,7 @@ function TonightResult({ film, region, onAnother }: { film: RollFilm; region: st
         </p>
         {film.plot && <p className="line-clamp-3 max-w-2xl text-sm leading-6 text-fg-dim">{film.plot}</p>}
         <div className="flex flex-wrap gap-3 pt-2">
-          <Link href={href} className="inline-flex h-9 items-center rounded-md border border-white/20 px-4 text-sm text-fg-hi hover:border-accent/60">
+          <Link href={href} prefetch={false} className="inline-flex h-9 items-center rounded-md border border-white/20 px-4 text-sm text-fg-hi hover:border-accent/60">
             Where to stream it
           </Link>
           <button type="button" onClick={onAnother} className="inline-flex h-9 items-center rounded-md px-4 text-sm text-fg-dim underline underline-offset-4 hover:text-accent">

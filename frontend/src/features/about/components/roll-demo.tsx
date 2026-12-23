@@ -141,6 +141,7 @@ export function RollDemo({ pool }: { pool: DemoFilm[] }) {
             </button>
             <Link
               href={`/film/${film.slug}`}
+              prefetch={false}
               aria-disabled={rolling}
               tabIndex={rolling ? -1 : undefined}
               className={`rounded-full border border-white/15 px-5 py-2.5 text-sm text-fg-hi transition-colors hover:border-accent/60 hover:text-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${rolling ? "pointer-events-none opacity-40" : ""}`}

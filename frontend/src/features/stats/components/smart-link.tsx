@@ -22,7 +22,7 @@ export function SmartLink({ href, className, children, ariaLabel }: SmartLinkPro
     return <a href={href} className={className} aria-label={ariaLabel}>{children}</a>;
   }
   return (
-    <Link href={href} className={className} aria-label={ariaLabel} {...newTabPropsFor(href)}>
+    <Link href={href} prefetch={false} className={className} aria-label={ariaLabel} {...newTabPropsFor(href)}>
       {children}
     </Link>
   );

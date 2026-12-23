@@ -74,7 +74,7 @@ export default async function AwardBodyPage({ params }: Props) {
           {headline && (
             <p>
               Start with the top prize:{" "}
-              <Link href={`/awards/${body.slug}/${headline.slug}`} className="text-fg-hi underline underline-offset-4 hover:text-accent">
+              <Link href={`/awards/${body.slug}/${headline.slug}`} prefetch={false} className="text-fg-hi underline underline-offset-4 hover:text-accent">
                 every {headline.name} winner and nominee
               </Link>
               .
@@ -99,7 +99,7 @@ export default async function AwardBodyPage({ params }: Props) {
                 {decade}s
               </span>
               {years.map((year) => (
-                <Link key={year} href={`/awards/${body.slug}/${year}`} className={CHIP}>
+                <Link key={year} href={`/awards/${body.slug}/${year}`} prefetch={false} className={CHIP}>
                   {year}
                 </Link>
               ))}
@@ -113,7 +113,7 @@ export default async function AwardBodyPage({ params }: Props) {
         <ul className="mt-4 grid gap-x-6 sm:grid-cols-2">
           {data.categories.map((category) => (
             <li key={category.slug} className="border-b border-white/5 py-2.5">
-              <Link href={`/awards/${body.slug}/${category.slug}`} className="text-fg-hi hover:text-accent">
+              <Link href={`/awards/${body.slug}/${category.slug}`} prefetch={false} className="text-fg-hi hover:text-accent">
                 {category.name}
               </Link>
               <span className="ml-2 text-sm text-fg-muted">
@@ -129,7 +129,7 @@ export default async function AwardBodyPage({ params }: Props) {
           <AwardSectionTitle id="by-genre">By genre</AwardSectionTitle>
           <div className="mt-4 flex flex-wrap gap-2">
             {data.genres.map((genre) => (
-              <Link key={genre.slug} href={`/awards/${body.slug}/${genre.slug}`} className={CHIP}>
+              <Link key={genre.slug} href={`/awards/${body.slug}/${genre.slug}`} prefetch={false} className={CHIP}>
                 {genre.name} <span className="text-fg-muted">· {genre.films}</span>
               </Link>
             ))}

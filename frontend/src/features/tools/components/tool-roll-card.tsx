@@ -36,6 +36,7 @@ export function ToolRollCard({ film }: { film: RollFilm }) {
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
           <Link
             href={`/film/${film.slug}`}
+            prefetch={false}
             className="inline-flex w-fit items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
           >
             See its awards and details →

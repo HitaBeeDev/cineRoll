@@ -15,6 +15,7 @@ export function DiscoveryPaths() {
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  prefetch={false}
                   className="block h-full rounded-lg border border-edge bg-ink-900 p-5 transition-colors hover:border-edge-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                 >
                   <span className="font-semibold text-fg-hi">{link.label}</span>

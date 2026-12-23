@@ -28,6 +28,7 @@ export function AwardBodyCard({
     <Reveal delay={(index % 2) * 0.1} className="h-full">
       <Link
         href={`/awards/${body.slug}`}
+        prefetch={false}
         className="group relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b12] p-7 transition-colors duration-300 hover:border-accent/50 focus-visible:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 sm:p-8"
       >
         {image && (

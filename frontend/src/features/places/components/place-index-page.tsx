@@ -23,7 +23,7 @@ export async function PlaceIndexPage({ kind }: { kind: PlaceKind }) {
       <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
         {places.map((place) => (
           <li key={place.slug} className="border-b border-white/5 py-2.5">
-            <Link href={`/${kind}/${place.slug}`} className="text-fg-hi hover:text-accent">
+            <Link href={`/${kind}/${place.slug}`} prefetch={false} className="text-fg-hi hover:text-accent">
               {place.name}
             </Link>
             <span className="ml-2 text-sm text-fg-muted">{place.films.toLocaleString("en-US")} films</span>

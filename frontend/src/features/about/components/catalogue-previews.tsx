@@ -123,6 +123,7 @@ export function CataloguePreviews({
                     <li key={mood.tag}>
                       <Link
                         href={`/moods/${mood.tag}`}
+                        prefetch={false}
                         className="relative z-10 block rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-sm text-fg-hi backdrop-blur-sm transition-colors hover:border-accent hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                       >
                         {mood.name}
@@ -153,6 +154,7 @@ export function CataloguePreviews({
           <Link
             key={way.href}
             href={way.href}
+            prefetch={false}
             title={way.note}
             className="rounded-full border border-white/12 px-4 py-2 text-sm text-fg-dim transition-colors hover:border-accent/50 hover:text-fg-hi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           >
