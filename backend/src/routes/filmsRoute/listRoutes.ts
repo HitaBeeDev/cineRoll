@@ -2,7 +2,7 @@ import { Router } from "express";
 
 import { listQuerySchema, ListQuery } from "../../lib/filmFilters/listQuerySchema";
 import { isViewerScoped } from "../../lib/filmFilters/viewerPredicates";
-import { setPublicCache } from "../../lib/cache";
+import { setPublicCache, setSharedCache } from "../../lib/cache";
 import { optionalAuth, type OptionallyAuthedRequest } from "../../middleware/auth";
 import { getValidated, validate } from "../../middleware/validate";
 import { getFilmList } from "./listRepository";
@@ -25,7 +25,10 @@ filmListRouter.get("/", optionalAuth, validate(listQuerySchema), async (req, res
   if (isViewerScoped(query, viewerId)) {
     res.set("Cache-Control", "private, no-store");
   } else if (query.sample !== "onboarding") {
-    setPublicCache(res, 300);
+    // Signed out, "hide watched" is a no-op, but its URL is the same one a signed-in
+    // viewer sends, so it stays out of the CDN's shared copy.
+    if (query.excludeWatched) setPublicCache(res, 300);
+    else setSharedCache(res, 300);
   }
 
   res.json(payload);

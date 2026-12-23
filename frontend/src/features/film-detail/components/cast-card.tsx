@@ -56,7 +56,7 @@ export function CastCard({ member, accent }: CastCardProps) {
   );
 
   return member.hasPage ? (
-    <Link href={`/person/${nameToSlug(member.name)}`} className={`${className} hover:border-accent/30`}>
+    <Link href={`/person/${nameToSlug(member.name)}`} prefetch={false} className={`${className} hover:border-accent/30`}>
       {body}
     </Link>
   ) : (

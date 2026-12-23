@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 
-import { setPublicCache } from "../lib/cache";
+import { setSharedCache } from "../lib/cache";
 import { prisma } from "../lib/prisma";
 import { HttpError } from "../middleware/errorHandler";
 import { AWARD_BODIES, isAwardBodySlug, type AwardBodySlug } from "./awardsRoute/awardBodies";
@@ -33,7 +33,7 @@ function found<T>(payload: T | null, what: string): T {
 export const awardsRouter = Router();
 
 awardsRouter.get("/", (_req, res) => {
-  setPublicCache(res, ONE_DAY);
+  setSharedCache(res, ONE_DAY);
   res.json(Object.entries(AWARD_BODIES).map(([slug, body]) => ({ slug, ...body })));
 });
 
@@ -46,37 +46,37 @@ awardsRouter.get("/film/:slug", async (req, res) => {
   });
   if (!film) throw new HttpError(404, `Film not found: ${slug}`, "FILM_NOT_FOUND");
 
-  setPublicCache(res, ONE_DAY);
+  setSharedCache(res, ONE_DAY);
   res.json({ awardPages: await getFilmAwardLinks(slug), ...film });
 });
 
 awardsRouter.get("/:body", async (req, res) => {
-  setPublicCache(res, ONE_DAY);
+  setSharedCache(res, ONE_DAY);
   res.json(await getAwardBody(bodyParam(req.params.body)));
 });
 
 awardsRouter.get("/:body/coverage", async (req, res) => {
-  setPublicCache(res, ONE_DAY);
+  setSharedCache(res, ONE_DAY);
   res.json(await getAwardCoverage(bodyParam(req.params.body)));
 });
 
 awardsRouter.get("/:body/years/:year", async (req, res) => {
   const body = bodyParam(req.params.body);
   const year = yearParam.parse(req.params.year);
-  setPublicCache(res, ONE_DAY);
+  setSharedCache(res, ONE_DAY);
   res.json(found(await getAwardYear(body, year), `${body} ${year}`));
 });
 
 awardsRouter.get("/:body/categories/:category", async (req, res) => {
   const body = bodyParam(req.params.body);
-  setPublicCache(res, ONE_DAY);
+  setSharedCache(res, ONE_DAY);
   res.json(found(await getAwardCategory(body, req.params.category), req.params.category));
 });
 
 awardsRouter.get("/:body/categories/:category/:year", async (req, res) => {
   const body = bodyParam(req.params.body);
   const year = yearParam.parse(req.params.year);
-  setPublicCache(res, ONE_DAY);
+  setSharedCache(res, ONE_DAY);
   res.json(
     found(await getAwardCategoryYear(body, req.params.category, year), `${req.params.category} ${year}`),
   );
@@ -84,6 +84,6 @@ awardsRouter.get("/:body/categories/:category/:year", async (req, res) => {
 
 awardsRouter.get("/:body/genres/:genre", async (req, res) => {
   const body = bodyParam(req.params.body);
-  setPublicCache(res, ONE_DAY);
+  setSharedCache(res, ONE_DAY);
   res.json(found(await getAwardGenre(body, req.params.genre), req.params.genre));
 });

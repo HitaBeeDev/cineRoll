@@ -1,7 +1,7 @@
 import { API_URL } from "@/lib/api/constants/api-url";
 
-// A day: award data only changes on a seed.
-const AWARD_REVALIDATE_SECONDS = 86400;
+// A week: award data only changes on a seed.
+const AWARD_REVALIDATE_SECONDS = 604800;
 
 /**
  * One award payload from the backend. A 404 (unknown page, or too few films to

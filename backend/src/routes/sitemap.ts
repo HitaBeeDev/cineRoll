@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { setPublicCache } from "../lib/cache";
+import { setSharedCache } from "../lib/cache";
 import { getAwardPaths } from "./awardsRoute/awardsService";
 import { getPersonCreditIndex } from "./personsRoute/personCreditIndex";
 import { personCreditRowsFromIndex } from "./sitemapRoute/personCreditRowsFromIndex";
@@ -14,16 +14,16 @@ const MIN_PERSON_CREDITS = 2;
 export const sitemapRouter = Router();
 
 sitemapRouter.get("/films", async (_req, res) => {
-  setPublicCache(res, 86_400);
+  setSharedCache(res, 86_400);
   res.json(await findFilmSitemapRows());
 });
 
 sitemapRouter.get("/persons", async (_req, res) => {
-  setPublicCache(res, 86_400);
+  setSharedCache(res, 86_400);
   res.json(personSitemapEntries(personCreditRowsFromIndex(await getPersonCreditIndex(), MIN_PERSON_CREDITS)));
 });
 
 sitemapRouter.get("/awards", async (_req, res) => {
-  setPublicCache(res, 86_400);
+  setSharedCache(res, 86_400);
   res.json(await getAwardPaths());
 });

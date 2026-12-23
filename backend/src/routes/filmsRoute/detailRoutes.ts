@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { setPublicCache } from "../../lib/cache";
+import { setSharedCache } from "../../lib/cache";
 import { HttpError } from "../../middleware/errorHandler";
 import { getValidated, validate } from "../../middleware/validate";
 import { getFilmDetail } from "./detailService";
@@ -16,6 +16,6 @@ filmDetailRouter.get("/:slug", validate(slugParamsSchema, "params"), async (req,
     throw new HttpError(404, "Film not found", "FILM_NOT_FOUND");
   }
 
-  setPublicCache(res, 300);
+  setSharedCache(res, 300);
   res.json(payload);
 });

@@ -3,8 +3,10 @@ import { MIN_COLLECTION_FILMS } from "@/features/collections/fetch-collection-si
 import { languageName } from "./language-name";
 import type { Place, PlaceKind } from "./place-types";
 
-// A day: the catalogue's countries and languages only change on a seed.
-const PLACES_REVALIDATE_SECONDS = 86400;
+// A week: the catalogue's countries and languages only change on a seed.
+// Film pages use this too, and the shortest fetch sets the whole page's lifetime:
+// anything under a week makes every film page rebuild more often.
+const PLACES_REVALIDATE_SECONDS = 604800;
 
 type Facet = { value: string; count: number };
 

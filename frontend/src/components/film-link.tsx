@@ -23,5 +23,7 @@ type FilmLinkProps = Omit<ComponentProps<typeof Link>, "href"> & {
  * need for their impression observer.
  */
 export function FilmLink({ slug, hash, ...props }: FilmLinkProps) {
-  return <Link href={filmHref(slug, hash)} {...NEW_TAB_PROPS} {...props} />;
+  // These open in a new tab, which loads the page fresh: a prefetch is never used,
+  // yet each one can render an uncached film page on the server.
+  return <Link href={filmHref(slug, hash)} prefetch={false} {...NEW_TAB_PROPS} {...props} />;
 }

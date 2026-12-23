@@ -4,6 +4,15 @@ export function setPublicCache(res: Response, seconds: number) {
   res.set("Cache-Control", `public, max-age=${seconds}`);
 }
 
+/**
+ * Like setPublicCache, but Vercel's CDN keeps a copy too (`s-maxage`), so repeat
+ * requests never start a function. Only for responses that are identical for
+ * everyone and log nothing: not random draws, marathons or the logged daily pick.
+ */
+export function setSharedCache(res: Response, seconds: number) {
+  res.set("Cache-Control", `public, max-age=${seconds}, s-maxage=${seconds}`);
+}
+
 // ── Application cache ─────────────────────────────────────────────────────────
 //
 // Redis-ready interface, in-memory LRU implementation. Hot reads call

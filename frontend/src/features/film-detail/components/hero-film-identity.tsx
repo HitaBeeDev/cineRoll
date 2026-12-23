@@ -52,6 +52,7 @@ export function HeroFilmIdentity({
           )}
           <Link
             href={`/person/${nameToSlug(film.director)}`}
+            prefetch={false}
             className="transition-colors hover:text-white"
           >
             {film.director}

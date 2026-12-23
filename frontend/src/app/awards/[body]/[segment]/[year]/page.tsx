@@ -20,8 +20,8 @@ import { fitTitle } from "@/lib/seo/fit-title";
 
 type Props = { params: Promise<{ body: string; segment: string; year: string }> };
 
-// Rendered on first visit, then cached for a day.
-export const revalidate = 86400;
+// Rendered on first visit, then cached for a week.
+export const revalidate = 604800;
 export function generateStaticParams() {
   return [];
 }

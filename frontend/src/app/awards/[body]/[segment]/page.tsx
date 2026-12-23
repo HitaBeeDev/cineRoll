@@ -13,9 +13,9 @@ import { type AwardSegment, resolveAwardSegment } from "@/features/awards/resolv
 
 type Props = { params: Promise<{ body: string; segment: string }> };
 
-// Rendered on first visit, then cached for a day (hundreds of pages; building
+// Rendered on first visit, then cached for a week (hundreds of pages; building
 // them all at deploy would cost hundreds of API calls per build).
-export const revalidate = 86400;
+export const revalidate = 604800;
 export function generateStaticParams() {
   return [];
 }

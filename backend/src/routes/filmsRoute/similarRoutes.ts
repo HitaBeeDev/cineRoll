@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { setPublicCache } from "../../lib/cache";
+import { setSharedCache } from "../../lib/cache";
 import { HttpError } from "../../middleware/errorHandler";
 import { getValidated, validate } from "../../middleware/validate";
 import { slugParamsSchema, SlugParams } from "./schemas";
@@ -16,6 +16,6 @@ similarFilmsRouter.get("/:slug/similar", validate(slugParamsSchema, "params"), a
     throw new HttpError(404, "Film not found", "FILM_NOT_FOUND");
   }
 
-  setPublicCache(res, 3600);
+  setSharedCache(res, 3600);
   res.json(films);
 });
